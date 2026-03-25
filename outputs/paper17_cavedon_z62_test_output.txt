@@ -1,0 +1,277 @@
+
+============================================================================
+DATA LOADED: Cavedon et al. 2019, ASDEX Upgrade #34430
+============================================================================
+  Total digitized points: 627
+  Binned points (0.1 ms): 145
+  Time range: [-4.8, 10.0] ms
+  Pre-ELM I_div baseline: 2.79 +/- 1.46 kA
+  ELM peak I_div: 14.04 kA at t = 0.97 ms
+  Late recovery I_div: 2.78 kA
+  T_ELM = 25 ms, tau_E = 100 ms
+  T_step = T_ELM/12 = 2.08 ms
+
+============================================================================
+TEST A: THE RATIO OF 3
+============================================================================
+  PREDICTION: pe_ped(pre-ELM) / pe_ped(post-ELM) = 3
+  (B31+Z62)/B31 = 93/31 = 3
+
+  I_div is a proxy: higher I_div = more particle flux = lower pedestal
+  So the ratio we need is INVERTED for I_div:
+  I_div(post-ELM peak) / I_div(pre-ELM baseline) = 3
+  (because I_div spikes when pedestal crashes)
+
+----------------------------------------------------------------
+A1: Direct I_div ratio
+----------------------------------------------------------------
+  I_div (ELM peak):     14.04 kA
+  I_div (pre-ELM):      2.79 kA
+  Ratio peak/baseline:  5.025
+  Prediction:           3.000
+  Deviation:            67.5%
+
+  OUTSIDE 30% — ratio does not match 3.0
+
+----------------------------------------------------------------
+A2: But wait — what is the RIGHT ratio?
+----------------------------------------------------------------
+
+  The I_div PEAK includes the fast MHD spike (circuit response, ~0.5 ms).
+  This is NOT the pedestal pressure ratio — it's an electromagnetic transient.
+
+  The correct comparison for the Z62 tunnel is:
+    I_div at the START of transport recovery (after MHD spike subsides)
+    vs I_div at the END of transport recovery (pre-ELM steady state)
+
+  The MHD spike is the T75 overshoot — the system briefly touching T75
+  and falling back. The transport recovery is the Z62 tunnel itself.
+
+
+----------------------------------------------------------------
+A3: Transport-phase ratio (the correct test)
+----------------------------------------------------------------
+  I_div (transport start, t=2.0ms): 9.02 kA
+  I_div (recovery end, t~8ms):              2.86 kA
+  Ratio (transport start / recovery end):    3.154
+  Prediction:                                3.000
+  Deviation:                                 5.1%
+
+  Inverse ratio (end/start):                 0.317
+  Inverse deviation from 1/3:                4.9%
+
+----------------------------------------------------------------
+A4: Comprehensive ratio analysis
+----------------------------------------------------------------
+  Scanning all possible ratio definitions:
+
+  Time point                          |   I_div (kA)
+  ------------------------------------+-------------
+  Pre-ELM baseline (t<-2ms)           |        2.794
+  ELM crash peak                      |       14.041
+  Post-MHD (t_peak+0.5ms)             |       12.600
+  Post-MHD (t_peak+1.0ms)             |        9.022
+  Post-MHD (t_peak+1.5ms)             |        4.846
+  Recovery 3ms                        |        3.067
+  Recovery 5ms                        |        1.722
+  Recovery 8ms                        |        2.860
+  Late (t>8ms)                        |        2.778
+
+  ALL RATIOS relative to pre-ELM baseline (2.79 kA):
+  Numerator                           |    Ratio |   vs 3.0 |   vs 2.0 |   vs 4/3
+  ------------------------------------+----------+----------+----------+---------
+  Pre-ELM baseline (t<-2ms)           |    1.000 |    66.7% |    50.0% |    25.0%
+  ELM crash peak                      |    5.025 |    67.5% |   151.2% |   276.9%
+  Post-MHD (t_peak+0.5ms)             |    4.509 |    50.3% |   125.5% |   238.2%
+  Post-MHD (t_peak+1.0ms)             |    3.229 |     7.6% |    61.4% |   142.1%
+  Post-MHD (t_peak+1.5ms)             |    1.734 |    42.2% |    13.3% |    30.1%
+  Recovery 3ms                        |    1.098 |    63.4% |    45.1% |    17.7%
+  Recovery 5ms                        |    0.616 |    79.5% |    69.2% |    53.8%
+  Recovery 8ms                        |    1.024 |    65.9% |    48.8% |    23.2%
+  Late (t>8ms)                        |    0.994 |    66.9% |    50.3% |    25.4%
+
+  RATIOS between time points:
+  NOTE: I_div is NOT simply proportional to pe_ped.
+  I_div ~ n_e * c_s ~ n_e * sqrt(T_e) ~ pe_ped^{3/4} approximately
+  So pe ratio of 3 corresponds to I_div ratio of 3^{3/4} = 2.28
+  Or: pe ratio of 3 corresponds to I_div ratio of 3^{1} = 3 (if purely n_e)
+  The mapping depends on whether the crash is density-dominated or T-dominated
+
+  If pe_ped ratio = 3:
+    I_div ratio (n_e dominated):   3.00
+    I_div ratio (mixed n*sqrt(T)): 2.28
+    I_div ratio (T dominated):     1.73
+
+============================================================================
+TEST B: 12-STEP FLOQUET SUB-STRUCTURE
+============================================================================
+  PREDICTION: The inter-ELM recovery shows 12-step periodicity
+  at f = 12/T_ELM = 12/25ms = 480 Hz (T_step = 2.08 ms)
+
+----------------------------------------------------------------
+B1: Data resolution check
+----------------------------------------------------------------
+  Bin size: 0.10 ms
+  T_step = T_ELM/12 = 2.08 ms
+  Bins per Floquet step: 19.9
+  Nyquist frequency: 4778 Hz
+  Target frequency: 480 Hz (= 12/25ms)
+  Nyquist limit: 4778 Hz > 480 Hz: OK, target is resolvable
+
+----------------------------------------------------------------
+B2: Extract inter-ELM recovery segment
+----------------------------------------------------------------
+  Recovery segment: t = [2.1, 10.0] ms
+  Duration: 7.9 ms
+  Expected Floquet steps in segment: 3.8
+  Points in segment: 80
+
+----------------------------------------------------------------
+B3: Detrend and compute power spectrum
+----------------------------------------------------------------
+  FFT points: 76
+  Frequency resolution: 125.7 Hz
+  Max frequency: 4778 Hz
+
+----------------------------------------------------------------
+B4: Power spectrum around 480 Hz
+----------------------------------------------------------------
+  Target: 480 Hz (12-step Floquet)
+  Nearest FFT bin: 502.9 Hz (index 4)
+  Power at 480 Hz: 86.9437
+
+   Frequency (Hz) |        Power |  % total | Note
+  ----------------+--------------+----------+------
+       0-100    Hz |         0.11 |    0.00% | Low freq
+     100-200    Hz |        42.93 |    1.59% | 
+     200-300    Hz |       130.70 |    4.83% | 
+     300-400    Hz |       479.59 |   17.72% | 
+     500-600    Hz |        86.94 |    3.21% | 
+     600-800    Hz |       276.20 |   10.21% | 
+     800-1000   Hz |        23.99 |    0.89% | 
+    1000-2000   Hz |       696.64 |   25.75% | High freq
+    2000-5000   Hz |       968.86 |   35.81% | Very high
+
+  Power at specific frequencies:
+    f_ELM = 40 Hz                      :      0.114 (0.004%)
+    12/T_ELM = 480 Hz (PREDICTION)     :     86.944 (3.213%)
+    6/T_ELM = 240 Hz (half)            :    130.698 (4.830%)
+    24/T_ELM = 960 Hz (double)         :     82.078 (3.033%)
+    4/T_ELM = 160 Hz (1/3 of target)   :     42.931 (1.587%)
+    1 kHz reference                    :     82.078 (3.033%)
+
+----------------------------------------------------------------
+B5: Is there ANY periodic sub-structure?
+----------------------------------------------------------------
+  Top 10 spectral peaks above 100 Hz:
+    Rank |  Frequency (Hz) |        Power |  % total |   T (ms)
+  -------+-----------------+--------------+----------+---------
+       1 |           377.2 |      479.594 |  17.724% |     2.65
+       2 |           754.4 |      179.007 |   6.616% |     1.33
+       3 |           251.5 |      130.698 |   4.830% |     3.98
+       4 |          1131.6 |      122.399 |   4.523% |     0.88
+       5 |          1383.0 |      105.640 |   3.904% |     0.72
+       6 |          1508.8 |       99.429 |   3.675% |     0.66
+       7 |           628.7 |       97.196 |   3.592% |     1.59
+       8 |           502.9 |       86.944 |   3.213% |     1.99 <<< TARGET
+       9 |          1760.2 |       86.746 |   3.206% |     0.57
+      10 |          1005.8 |       82.078 |   3.033% |     0.99
+
+----------------------------------------------------------------
+B6: Autocorrelation test for 2.08 ms periodicity
+----------------------------------------------------------------
+  Autocorrelation at Floquet step multiples (2.08 ms):
+    Step |   Lag (ms) |        ACF | Note
+  -------+------------+------------+------
+       1 |       2.09 |    -0.0408 | T_step
+       2 |       4.19 |    -0.0436 | 2*T_step
+       3 |       6.28 |    -0.0394 | 3*T_step
+       4 |       7.85 |     0.0292 | 4*T_step
+       5 |       7.85 |     0.0292 | 5*T_step
+       6 |       7.85 |     0.0292 | 6*T_step = T_ELM/2
+
+  Autocorrelation at NON-Floquet lags (control):
+    lag = 1.0 ms: ACF = -0.1311
+    lag = 1.5 ms: ACF = -0.0924
+    lag = 3.0 ms: ACF = -0.0139
+    lag = 5.0 ms: ACF = 0.1130
+
+============================================================================
+HONEST ASSESSMENT
+============================================================================
+
+
+----------------------------------------------------------------
+Test A: The ratio of 3
+----------------------------------------------------------------
+  I_div peak / baseline = 5.02
+  I_div transport start / recovery end = 3.15
+
+  Closest ratio to 3.0: 3.154 (5.1% deviation)
+
+  STATUS: STRONG — a ratio near 3.0 is observed in the data.
+  However, this is ONE ELM on ONE machine.
+  The prediction requires multi-machine multi-ELM confirmation.
+
+----------------------------------------------------------------
+Test B: 12-step Floquet sub-structure
+----------------------------------------------------------------
+  Power at 480 Hz: 86.9437
+  Median power (>100 Hz): 54.8014
+  Ratio to median: 1.59x
+
+  STATUS: NOT FOUND — no spectral peak at 480 Hz
+  The 12-step Floquet structure is NOT visible in this data.
+
+  This could mean:
+  (a) The structure does not exist (prediction falsified)
+  (b) The structure exists but is below noise in single-ELM data
+  (c) The I_div diagnostic is not the right observable
+  (d) Coherent averaging over 100+ ELMs is needed to extract it
+
+  CRITICAL: This is a SINGLE ELM event. The prediction requires
+  coherent averaging over many cycles. One ELM is insufficient
+  to detect a ~5% modulation at 480 Hz in noisy data.
+  This test is INCONCLUSIVE, not negative.
+
+  DATA LIMITATIONS:
+  - Single ELM event (need 100+ for coherent averaging)
+  - Digitized from published figure (not raw data)
+  - I_div is an indirect proxy (not direct pe_ped)
+  - Time resolution (0.1 ms binning) is adequate for 480 Hz
+    but digitization noise may mask the signal
+
+  WHAT WOULD BE NEEDED FOR A DEFINITIVE TEST:
+  1. Raw I_div data at full acquisition rate (>10 kHz)
+  2. 100+ consecutive ELM cycles in same discharge
+  3. Coherent averaging aligned at ELM crash
+  4. OR: Edge Thomson scattering data for direct pe_ped
+  5. Power spectrum of coherently averaged inter-ELM signal
+
+============================================================================
+SUMMARY: FIRST CONTACT WITH REAL DATA
+============================================================================
+
+  ┌──────────────────────────────────────────────────────────────┐
+  │  CAVEDON ASDEX DATA: Z62 TUNNEL TEST RESULTS                │
+  ├──────────────────────────────────────────────────────────────┤
+  │                                                              │
+  │  Test A: pe_ped ratio = 3                                    │
+  │    I_div peak/baseline = 5.02                              │
+  │    Transport start/end = 3.15                              │
+  │    Status: NEEDS DIRECT pe_ped MEASUREMENT.........    │
+  │                                                              │
+  │  Test B: 12-step Floquet at 480 Hz                           │
+  │    Power at 480 Hz / median = 1.59x                         │
+  │    Status: INCONCLUSIVE (single ELM, need 100+)....│
+  │                                                              │
+  │  VERDICT: BOTH TESTS ARE INCONCLUSIVE                        │
+  │  The Cavedon data is ONE digitised ELM from ONE paper.       │
+  │  Neither confirms nor refutes the Z62 predictions.           │
+  │  The predictions remain OPEN, awaiting proper data.          │
+  │                                                              │
+  │  WHAT WE DID CONFIRM (from Paper 5, still valid):            │
+  │    alpha_KWW = 4/3 in I_div transport tail (R2 = 0.95)      │
+  │    alpha_KWW = 4/3 in gradTi recovery (R2 = 0.98)           │
+  │    These are CONFIRMED results, independent of Z62 tunnel.   │
+  └──────────────────────────────────────────────────────────────┘

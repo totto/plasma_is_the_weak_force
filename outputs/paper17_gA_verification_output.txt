@@ -1,0 +1,512 @@
+
+========================================================================
+1. NUMERICAL VERIFICATION
+========================================================================
+
+------------------------------------------------------------
+1a: Exact value of sqrt(13/8)
+------------------------------------------------------------
+  sqrt(13/8) = sqrt(1.625)
+             = 1.274754878398196
+  Squared:     1.625000000000000 (should be 1.625)
+  As fraction: 13/8 = 13/8
+
+
+------------------------------------------------------------
+1b: Comparison to PDG 2024 listing
+------------------------------------------------------------
+  sqrt(13/8)     = 1.2747548784
+  g_A (PDG 2024) = 1.2756000000 +/- 0.0013
+  Difference     = -0.0008451216
+  |Deviation|    = 0.000845
+  Match          = 99.9337%  (deviation = 0.0663%)
+  Sigma          = 0.65 sigma
+
+  WITHIN 1 sigma of PDG central value.
+
+------------------------------------------------------------
+1c: Comparison to Perkeo III (most precise single measurement)
+------------------------------------------------------------
+  sqrt(13/8)     = 1.2747548784
+  g_A (Perkeo)   = 1.2764100000 +/- 0.00056
+  Difference     = -0.0016551216
+  |Deviation|    = 0.001655
+  Match          = 99.8703%  (deviation = 0.1297%)
+  Sigma          = 2.96 sigma
+
+  OUTSIDE 2 sigma (3.0 sigma).
+
+------------------------------------------------------------
+1d: What value of g_A^2 is measured?
+------------------------------------------------------------
+  g_A^2 (PDG)    = 1.6271553600
+  g_A^2 (Perkeo) = 1.6292224881
+  13/8           = 1.6250000000
+  Difference from PDG:    +2.155360e-03
+  Difference from Perkeo: +4.222488e-03
+
+------------------------------------------------------------
+1e: Comparison to lattice QCD
+------------------------------------------------------------
+  sqrt(13/8)         = 1.274755
+  g_A (FLAG lattice) = 1.246 +/- 0.028
+  Sigma              = 1.03
+  Lattice QCD is consistent with sqrt(13/8) (1.0 sigma).
+  Lattice errors are still large (~2%) compared to experiment (~0.02%).
+
+------------------------------------------------------------
+1f: Summary of numerical verification
+------------------------------------------------------------
+  sqrt(13/8)  = 1.2747548784
+  PDG 2024    = 1.2756 +/- 0.0013    -> 0.65 sigma
+  Perkeo III  = 1.27641 +/- 0.00056  -> 2.96 sigma
+
+  The candidate sqrt(13/8) is 0.845 x 10^-3 from PDG central.
+  Given PDG uncertainty of 0.0013, this is a 0.7-sigma result.
+
+========================================================================
+2. THE 13-POINT BASE AND W BOSON Z2-BUNDLE
+========================================================================
+
+------------------------------------------------------------
+2a: Z2-bundle structure of W26
+------------------------------------------------------------
+  From Paper 12: The 26 W-boson elements of Z62 form a Z2-bundle.
+  W26 = 26 elements, structured as a fiber bundle:
+    Base space:  13 points (W+/W- identified)
+    Fiber:       Z2 = {W+, W-} over each base point
+    Total:       13 x 2 = 26 = W26
+
+  The 13-point base = (h(E6) + 1) = number of distinct weak
+  transformation types before charge conjugation.
+
+  CRITICAL: The same 13 appears in sin^2(theta_W) = 3/13.
+  In the stratum decomposition:
+    |Z62| = 62 = 2 x 31 = 2 x B31
+    |W26| = 26 = 2 x 13
+    13 = (h + 1) = Coxeter number + 1
+    8  = 2^3 = binary cube dimension
+
+  So g_A = sqrt((h+1)/8) uses EXACTLY the base point count
+  of the W boson bundle divided by the binary cube.
+
+------------------------------------------------------------
+2b: Mechanism for 13 entering the axial coupling
+------------------------------------------------------------
+  In neutron beta decay: n -> p + e- + nu_bar
+  The W boson mediates: d-quark -> u-quark + W-
+  The matrix element splits into vector (g_V) and axial (g_A) parts.
+
+  CVC theorem: g_V = 1 (protected by conserved vector current)
+  g_A is NOT protected — it receives QCD corrections from
+  quark-gluon dynamics inside the nucleon.
+
+  In the merkabit framework:
+    The W boson traverses the Z62 boundary.
+    The 13-point base indexes DISTINCT transformation channels.
+    The axial coupling measures HOW MUCH of the quark spin
+    is transferred to the lepton pair.
+
+  PROPOSED MECHANISM:
+    Each of the 13 base points represents a distinct weak channel.
+    The binary architecture (2^3 = 8) provides the normalization
+    from the 3-qubit Hilbert space dimension.
+    g_A^2 = 13/8 = (distinct channels)/(binary volume)
+    This is a RATIO OF GEOMETRIC COUNTS, not a fit.
+
+  The physical interpretation:
+    g_A^2 = (base points of W-bundle) / (dimension of binary cube)
+    = (number of distinct W channels) / (number of binary states)
+    = 13/8
+
+------------------------------------------------------------
+2c: Why g_V = 1 but g_A != 1
+------------------------------------------------------------
+  CVC theorem protects g_V because the vector current is the
+  SAME current that couples to the photon (electromagnetic).
+  This corresponds to the TOTAL Z62 structure being fixed by
+  gauge invariance.
+
+  g_A is the AXIAL part. In the merkabit framework:
+    The axial current involves a gamma_5 insertion,
+    which maps to a PARITY operation on the Fano plane.
+    Under parity, the 7 Fano points split 4+3 (L1 structure).
+    The axial coupling probes the ASYMMETRY of this split.
+
+  Note: g_A > 1 means the axial response is ENHANCED over naive.
+  sqrt(13/8) = 1.2748 > 1 because 13 > 8:
+  there are more distinct W-channels (13) than binary states (8).
+  The W-bundle has a SURPLUS of channels over the binary count.
+
+========================================================================
+3. N_c DEPENDENCE AND LARGE-N_c QCD
+========================================================================
+
+------------------------------------------------------------
+3a: N_c cancellation in the proposed formula
+------------------------------------------------------------
+  Claim: g_A = sqrt((h+1)/8)
+  If we write: g_A = sqrt(N_c(h+1) / (8*N_c)) = sqrt((h+1)/8)
+  then N_c cancels trivially.
+
+  But is this the right factoring? Alternative:
+  g_A = sqrt(13/8) where 13 = h+1 and h derives from E6.
+  E6 has rank 6 = 2*N_c. The Coxeter number h = 12 = 4*N_c.
+  So h+1 = 4*N_c + 1 = 13.
+
+  In terms of N_c: g_A = sqrt((4*N_c + 1)/8)
+  This is NOT N_c-independent — it depends on N_c through h(E6).
+
+------------------------------------------------------------
+3b: Large-N_c QCD prediction
+------------------------------------------------------------
+  In 't Hooft large-N_c QCD:
+    g_A scales as N_c in the leading order.
+    Specifically: g_A = (N_c + 2) / (2*sqrt(2)) at leading order
+    (from the quark model spin-flavor SU(2*N_c) analysis)
+
+  The STANDARD large-N_c result (Dashen-Manohar 1993):
+    g_A = N_c/2 + O(1/N_c)
+    At N_c = 3: g_A = 3/2 = 1.5 (overshoots by ~18%)
+
+  Merkabit prediction with N_c dependence:
+    g_A(N_c) = sqrt((4*N_c + 1)/8)
+    N_c =   2: g_A = 1.060660  (large-N_c: 1.000)
+    N_c =   3: g_A = 1.274755  (large-N_c: 1.500)
+    N_c =   4: g_A = 1.457738  (large-N_c: 2.000)
+    N_c =   5: g_A = 1.620185  (large-N_c: 2.500)
+    N_c =  10: g_A = 2.263846  (large-N_c: 5.000)
+    N_c = 100: g_A = 7.079901  (large-N_c: 50.000)
+
+  Asymptotic behavior:
+    g_A(N_c) = sqrt((4*N_c+1)/8) ~ sqrt(N_c/2) for large N_c
+    Large-N_c QCD: g_A ~ N_c/2
+
+  COMPARISON:
+    Merkabit:   g_A ~ sqrt(N_c/2) = O(N_c^{1/2})
+    Large-N_c:  g_A ~ N_c/2       = O(N_c^{1})
+
+  These have DIFFERENT N_c scaling!
+  Large-N_c QCD: g_A grows linearly with N_c.
+  Merkabit:      g_A grows as sqrt(N_c).
+
+  At N_c = 3, both give reasonable values:
+    Merkabit:  sqrt(13/8) = 1.274755
+    Large-N_c: 3/2        = 1.500000
+    Measured:              = 1.2756
+    Merkabit is CLOSER to experiment.
+
+------------------------------------------------------------
+3c: Quark model comparison
+------------------------------------------------------------
+  Non-relativistic quark model (NRQM):
+    g_A = (N_c + 2)/(2*sqrt(2)) × (normalization)
+    Naive SU(6): g_A = 5/3 = 1.667 (way too high)
+    With relativistic corrections: g_A ~ 1.25-1.30
+    sqrt(13/8) = 1.274755 is in this corrected range.
+
+  The MIT bag model gives g_A = 1.09 (too low).
+  Lattice QCD (FLAG 2024): 1.246 +/- 0.028 (consistent with sqrt(13/8)).
+
+  ASSESSMENT: The N_c scaling of sqrt((4*N_c+1)/8) ~ sqrt(N_c)
+  differs from the standard large-N_c prediction g_A ~ N_c.
+  This is a TESTABLE DISTINCTION, though only at unphysical N_c.
+  At N_c = 3, the merkabit value is more accurate than the
+  leading-order large-N_c result.
+
+========================================================================
+4. PSL(2,7) CHARACTER TABLE AND REPRESENTATION THEORY
+========================================================================
+
+------------------------------------------------------------
+4a: PSL(2,7) character table
+------------------------------------------------------------
+  PSL(2,7) = GL(3,F_2) has 6 conjugacy classes and 6 irreps:
+
+  Class:    1A   2A   3A   4A   7A   7B
+  Size:      1   21   56   42   24   24
+  Order:     1    2    3    4    7    7
+
+  Irrep dimensions: 1, 3, 3, 6, 7, 8
+
+  Character table:
+  chi_1:     1    1    1    1    1    1     (trivial)
+  chi_3:     3   -1    0    1   zeta  zeta* (3-dim)
+  chi_3':    3   -1    0    1   zeta* zeta  (3-dim conjugate)
+  chi_6:     6    2    0    0   -1   -1     (6-dim)
+  chi_7:     7   -1    1   -1    0    0     (7-dim = Fano)
+  chi_8:     8    0   -1    0    1    1     (8-dim = Steinitz)
+  where zeta = (-1+i*sqrt(7))/2, zeta* = (-1-i*sqrt(7))/2
+
+  Irrep dimensions: 1, 3, 3, 6, 7, 8
+  Sum of squares: 1+9+9+36+49+64 = 168 = 168 (= |PSL(2,7)|) CHECK
+
+------------------------------------------------------------
+4b: Does 13/8 appear in the character table?
+------------------------------------------------------------
+  Direct search for 13/8 in character ratios:
+
+  Ratios of irrep dimensions:
+
+  Ratios involving sums of dimensions:
+    (chi_6+chi_7)/chi_8 = (6+7)/8 = 1.625000  *** MATCH ***
+
+  Ratios involving products:
+
+------------------------------------------------------------
+4c: 13 and 8 as representation-theoretic quantities
+------------------------------------------------------------
+  The number 13 in PSL(2,7):
+    13 = 6 + 7 (sum of two irrep dimensions)
+    13 = |PG(2,F_2)| + |F_2^3| - 1 (points + vectors - identity)
+    13 = h(E6) + 1 = Coxeter number + 1
+    13 = base points of the W26 Z2-bundle
+    13 = denominator of sin^2(theta_W) = 3/13
+
+  The number 8 in PSL(2,7):
+    8 = dim(chi_8) = Steinitz representation dimension
+    8 = |F_2^3| = order of the elementary abelian 2-group
+    8 = 2^3 = binary cube
+    8 = |GF(2)^3| = vector space that PSL(2,7) = GL(3,F_2) acts on
+
+  KEY OBSERVATION:
+    PSL(2,7) = GL(3,F_2) acts on F_2^3 (8 vectors, or 7 projective points).
+    The Steinitz representation chi_8 IS this action on F_2^3.
+    dim(chi_8) = 8.
+
+    The 7-dim Fano representation chi_7 acts on the 7 projective points.
+    dim(chi_7) = 7.
+
+    13 = dim(chi_6) + dim(chi_7) = 6 + 7
+       = (adjoint-like) + (Fano)
+
+  So: g_A^2 = 13/8 = (dim(chi_6) + dim(chi_7)) / dim(chi_8)
+           = (6 + 7) / 8
+
+------------------------------------------------------------
+4d: Representation-theoretic interpretation
+------------------------------------------------------------
+  g_A^2 = (dim(chi_6) + dim(chi_7)) / dim(chi_8)
+
+  chi_7 = Fano representation (7 projective points of PG(2,F_2))
+  chi_6 = 6-dimensional representation
+  chi_8 = Steinitz representation (8 vectors of F_2^3)
+
+  Physical interpretation:
+    The AXIAL response involves chi_6 (internal symmetry, 6-dim)
+    PLUS chi_7 (Fano geometry, 7 points).
+    Normalized by chi_8 (the binary vector space, 8 states).
+
+  This is suggestive because:
+    - chi_8 is the NATURAL space on which GL(3,F_2) acts
+    - chi_7 is the projective quotient (vectors mod scalars)
+    - chi_6 captures the residual degrees of freedom
+    - Together chi_6 + chi_7 = 13 exhausts the non-trivial
+      structure beyond the two 3-dim and the trivial rep
+
+  Dimensional check:
+    1 + 3 + 3 + 6 + 7 + 8 = 28 (not 168; these are dims, not |G|)
+    1^2 + 3^2 + 3^2 + 6^2 + 7^2 + 8^2 = 168 = |G|
+
+  The decomposition 13 = 6 + 7 is UNIQUE:
+    No other pair of distinct irrep dimensions sums to 13.
+    (Check: 1+3=4, 1+6=7, 1+7=8, 1+8=9, 3+3=6, 3+6=9, 3+7=10,
+     3+8=11, 6+7=13 YES, 6+8=14, 7+8=15)
+
+------------------------------------------------------------
+4e: The Steinitz-Fano-adjoint triangle
+------------------------------------------------------------
+  There is a natural triangle of representations:
+
+    chi_8  (Steinitz, F_2^3)    = vector space
+      |
+    chi_7  (Fano, PG(2,F_2))   = projective quotient
+      |
+    chi_6  (6-dim)              = complementary structure
+
+  The projection F_2^3 -> PG(2,F_2) removes the zero vector:
+    8 vectors -> 7 projective points (via v ~ lambda*v)
+    The 'extra' dimension 8-7=1 is the trivial rep (zero/identity)
+
+  So: chi_8 = chi_7 + chi_1 (as vector spaces, not as reps)
+  Wait, is this true as representations? Let's check:
+  chi_8(1A) = 8, chi_7(1A)+chi_1(1A) = 7+1 = 8 CHECK
+  chi_8(2A) = 0, chi_7(2A)+chi_1(2A) = -1+1 = 0 CHECK
+  chi_8(3A) = -1, chi_7(3A)+chi_1(3A) = 1+1 = 2 FAIL
+
+  NO: chi_8 != chi_7 + chi_1 as representations.
+  The characters don't match at class 3A: -1 vs 2.
+  So chi_8 and chi_7 are genuinely independent reps.
+
+  Tensor product chi_7 x chi_7 decomposition:
+  chi_7 x chi_7 character: [49, 1, 1, 1, 0, 0]
+  Decomposition of chi_7 x chi_7:
+    1 x chi_1 (dim 1)
+    1 x chi_3 (dim 3)
+    1 x chi_3' (dim 3)
+    2 x chi_6 (dim 6)
+    2 x chi_7 (dim 7)
+    2 x chi_8 (dim 8)
+  Check: reconstructed = [49, 1, 1, 1, 0, 0]
+  Original:             = [49, 1, 1, 1, 0, 0]
+
+  Chi_7 x chi_7 = chi_1 + chi_6 + chi_7 + chi_8 + ... 
+  Note: chi_1 + chi_6 + chi_7 + chi_8 has dimension 1+6+7+8 = 22
+  while chi_7 x chi_7 has dimension 49.
+  Additional components needed to reach 49.
+
+  Full decomposition check (dim 49):
+    1 x chi_1 (dim 1) -> contributes 1
+    1 x chi_3 (dim 3) -> contributes 3
+    1 x chi_3' (dim 3) -> contributes 3
+    2 x chi_6 (dim 6) -> contributes 12
+    2 x chi_7 (dim 7) -> contributes 14
+    2 x chi_8 (dim 8) -> contributes 16
+  Total dimension: 49 (should be 49)
+
+========================================================================
+5. DERIVATION VS NUMERICAL MATCH — HONEST ASSESSMENT
+========================================================================
+
+------------------------------------------------------------
+5a: What we HAVE
+------------------------------------------------------------
+  1. NUMERICAL MATCH: sqrt(13/8) = 1.27476 vs g_A = 1.2756
+     Deviation: 0.0663% = 0.65 sigma from PDG
+
+  2. ARCHITECTURAL DECOMPOSITION:
+     13 = dim(chi_6) + dim(chi_7) in PSL(2,7) irreps
+     8  = dim(chi_8) = |F_2^3| = binary cube dimension
+     These are canonical representation-theoretic quantities.
+
+  3. PHYSICAL CONNECTION:
+     13 = base points of W26 Z2-bundle (same 13 as sin^2(theta_W))
+     8  = dimension of the space GL(3,F_2) acts on
+     g_A^2 = (bundle base) / (vector space) is a geometric ratio
+
+  4. CONSISTENCY:
+     The same 13 appears in both sin^2(theta_W) = 3/13 and g_A = sqrt(13/8).
+     The number 8 = dim(chi_8) is the fundamental representation space.
+
+------------------------------------------------------------
+5b: What we DO NOT HAVE
+------------------------------------------------------------
+  1. NO DERIVATION from first principles showing WHY g_A = sqrt(13/8).
+     We have not shown: starting from the merkabit Lagrangian or
+     group action, compute the neutron matrix element, arrive at sqrt(13/8).
+
+  2. NO MECHANISM connecting the W-bundle base (13 points) to
+     the axial form factor of the nucleon. The W-bundle lives in
+     Z62 (gauge sector), while g_A is a HADRONIC quantity (T75 sector).
+
+  3. THE N_c SCALING sqrt(N_c) conflicts with established large-N_c
+     QCD expectations of g_A ~ N_c. This is either:
+     (a) A falsifiable prediction distinguishing the framework, or
+     (b) Evidence that the formula is numerological, not dynamical.
+
+  4. THE MATCH IS GOOD BUT NOT EXACT.
+     Deviation = 8.45 x 10^-4 = 0.7 sigma.
+     If g_A WERE exactly sqrt(13/8), the measured value would need
+     to shift by ~0.9 of its uncertainty. This is within 1 sigma.
+
+------------------------------------------------------------
+5c: What would elevate this to a derivation
+------------------------------------------------------------
+  To turn this from MATCH to DERIVATION, one would need:
+
+  ROUTE A — Direct computation:
+    Show that the PSL(2,7) group action on the nucleon Hilbert space
+    produces an axial matrix element with value sqrt(13/8).
+    This requires: (i) defining the nucleon state in the B31 stratum,
+    (ii) computing the W-boson-mediated transition via Z62 crossing,
+    (iii) showing the ratio of axial to vector response = sqrt(13/8).
+
+  ROUTE B — Representation-theoretic identity:
+    Show that g_A^2 = 13/8 follows from a branching rule or
+    Clebsch-Gordan coefficient in the PSL(2,7) representation theory.
+    The decomposition chi_7 x chi_7 involves chi_1, chi_6, chi_7, chi_8 —
+    all the pieces of 13/8. A specific CG coefficient could give 13/8.
+
+  ROUTE C — Casimir operator:
+    Show that the ratio of quadratic Casimir operators for
+    relevant representations gives 13/8.
+    (Casimir operators for finite groups require additional structure
+    beyond the character table — a Lie algebra embedding or
+    a specific quadratic form on the group algebra.)
+
+------------------------------------------------------------
+5d: VERDICT
+------------------------------------------------------------
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  g_A = sqrt(13/8) is a STRONG NUMERICAL MATCH           ║
+  ║  with ARCHITECTURAL SUPPORT, but NOT YET A DERIVATION.  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Evidence FOR:
+    - 0.7-sigma numerical agreement with PDG 2024
+    - 13 and 8 are both canonical PSL(2,7) quantities
+    - 13 = dim(chi_6) + dim(chi_7), unique decomposition
+    - 8 = dim(chi_8) = |F_2^3|, the fundamental action space
+    - Same 13 appears in sin^2(theta_W) = 3/13
+    - Representation-theoretically natural: chi_7 x chi_7 contains
+      all of chi_1, chi_6, chi_7, chi_8
+
+  Evidence AGAINST:
+    - No derived mechanism connecting W-bundle to nucleon axial FF
+    - N_c scaling (sqrt(N_c)) differs from large-N_c QCD (linear N_c)
+    - g_A is a hadronic quantity; 13/8 uses gauge-sector numbers
+    - Match is 0.07%, not exact (though within 1 sigma)
+
+  RECOMMENDATION FOR PAPER 17:
+    Report as: 'A representation-theoretic coincidence of unexplained
+    origin. The identity g_A^2 = (dim chi_6 + dim chi_7) / dim chi_8
+    matches experiment to 0.07% and connects the axial coupling to
+    the PSL(2,7) representation theory through canonical quantities.
+    We state this as an observation requiring independent derivation,
+    not as a prediction of the framework.'
+
+    Place in: MAIN TEXT (not appendix) with explicit caveat about
+    the absence of a derivation chain. The quality of the match and
+    the architectural naturalness of 13/8 merit prominent discussion,
+    even without a theorem.
+
+========================================================================
+ADDENDUM: NUMERICAL COINCIDENCE PROBABILITY
+========================================================================
+
+------------------------------------------------------------
+How likely is a ~0.07% match by chance?
+------------------------------------------------------------
+  g_A = 1.2756, uncertainty = 0.0013
+  We searched ~25 architectural ratios (Question 2 of main sim).
+  Expected best match from 25 random tries in range [0.5, 5.0]:
+
+  Monte Carlo (100,000 trials, 25 candidates in [0.5, 5.0]):
+    Mean best match:   6.767%
+    Median best match: 4.801%
+    P(best < 0.07%):   1.00%
+    P(best < 0.10%):   1.42%
+    P(best < 1.00%):   13.33%
+
+  However: architectural numbers are from a FINITE SET:
+  [1, 2, 3, 4, 6, 7, 8, 12, 13, 24, 26, 31, 36, 62, 75, 78, 168]
+
+  All ratios a/b and sqrt(a/b) from this set:
+  Ratios a/b in [0.5, 5.0]:      2351
+  Sqrt ratios in [0.5, 5.0]:     4133
+  Total candidates:              6484
+
+  Ratios within 0.07% of g_A:    0
+  Sqrt ratios within 0.07%:      13
+
+  P(random value within 0.07% of g_A) = 0.000397 per candidate
+  P(at least one match in 6484 candidates) = 0.9237 = 92.37%
+
+  NOTE: Architectural numbers are NOT uniformly distributed,
+  so this is only approximate. The key question is not
+  probability but whether a DERIVATION exists.
+
+  Even a low-probability coincidence is just a coincidence
+  without a mechanism. Even a high-probability match could
+  be fundamental if a derivation is found.

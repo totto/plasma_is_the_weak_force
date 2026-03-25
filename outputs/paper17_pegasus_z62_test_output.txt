@@ -1,0 +1,77 @@
+
+============================================================================
+LOADING PEGASUS DATA
+============================================================================
+  File: C:/Users/selin/pegasus_hmode_elm.pxp
+  Top-level keys: ['K0', 'K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8', 'K9', 'K10', 'K11', 'K12', 'K13', 'K14', 'K15', 'K16', 'K17', 'K18', 'K19']
+  Figure folders: ['Figure1', 'Figure10', 'Figure11', 'Figure12', 'Figure13', 'Figure14', 'Figure15', 'Figure16', 'Figure17', 'Figure18', 'Figure19a', 'Figure19b', 'Figure2', 'Figure20', 'Figure21', 'Figure3', 'Figure4', 'Figure5', 'Figure6', 'Figure7', 'Figure8', 'Figure9']
+
+============================================================================
+TEST A: PEDESTAL PRESSURE — H-MODE vs L-MODE
+============================================================================
+  Figure 11 contains pe_hmode_set and pe_lmode_set
+  These are direct Thomson scattering electron pressure profiles
+  PREDICTION: pe_ped(H-mode) / pe_ped(L-mode) = 3.0
+
+----------------------------------------------------------------
+A1: Extract pedestal pressure profiles
+----------------------------------------------------------------
+  Figure11 keys: ['pe_hmode_set', 'redge_h', 'fit_pe_hmode_set_width_75', 'fit_pe_lmode_set', 'pe_lmode_set', 'r_low', 'Ip_neg_h', 'Ip_neg_l']
+  pe_hmode_set: NOT FOUND
+  pe_lmode_set: NOT FOUND
+
+----------------------------------------------------------------
+A2: Compute pedestal pressure ratio
+----------------------------------------------------------------
+  Cannot compute ratio — data not found
+
+============================================================================
+TEST B: ELM CRASH RATIOS FROM H-ALPHA AND STORED ENERGY
+============================================================================
+  Multiple shots have H_Alpha2 and diamaga_plasma time traces
+  These give ELM timing and stored energy before/after crash
+
+----------------------------------------------------------------
+B1: Extract H-alpha traces from multiple shots
+----------------------------------------------------------------
+
+----------------------------------------------------------------
+B2: ELM detection from H-alpha
+----------------------------------------------------------------
+
+----------------------------------------------------------------
+B3: H-alpha ELM crash ratio statistics
+----------------------------------------------------------------
+  No ELM crash ratios could be extracted.
+
+============================================================================
+TEST C: L-H POWER THRESHOLD DATA
+============================================================================
+  Figure 14 has P_LH scan data, Figure 17 has P_lhexp
+  PREDICTION: P(first ELM) / P(L-H) = 3.0
+
+----------------------------------------------------------------
+C1: Extract L-H threshold data
+----------------------------------------------------------------
+  Figure14 keys: ['nebar_hfs', 'p_oh_hfs', 'transSymbol', 'transColor', 'PowerThresholdScan_div']
+
+----------------------------------------------------------------
+C2: Power ratio analysis
+----------------------------------------------------------------
+
+============================================================================
+SUMMARY: PEGASUS DATA RESULTS
+============================================================================
+
+  DATA SOURCE: Pegasus Toroidal Experiment (UW-Madison)
+  DS2016-1: Thome et al., PRL 116, 175001 (2016)
+  Machine: R/a ~ 1.1 (ultra-low aspect ratio spherical tokamak)
+
+  TEST A: Could not extract pedestal pressure data
+
+  TEST B: No ELM ratios extracted
+
+  SIGNIFICANCE:
+  Pegasus operates at R/a ~ 1.1 — the most extreme geometry
+  in the world tokamak fleet. If the ratio of 3 holds here,
+  it holds at ANY aspect ratio. This is the hardest test.

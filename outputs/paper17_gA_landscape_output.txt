@@ -1,0 +1,257 @@
+
+========================================================================
+THE MERKABIT PREDICTION
+========================================================================
+  g_A^2 = (dim chi_6 + dim chi_7) / dim chi_8 = (6+7)/8 = 13/8
+  g_A   = sqrt(13/8) = 1.2747548784
+
+========================================================================
+THE EXPERIMENTAL LANDSCAPE: TWO CAMPS IN >3-SIGMA TENSION
+========================================================================
+
+------------------------------------------------------------
+CAMP 1: Beta-asymmetry A-coefficient (measures A0)
+------------------------------------------------------------
+  These measure the angular correlation between the neutron spin
+  and the emitted electron direction.
+
+  PERKEO III (2019)        : 1.27641 +/- 0.00056  [+2.96 sigma from sqrt(13/8)]
+    Markisch et al., PRL 122, 242501
+
+  PERKEO II (2013)         : 1.27610 +/- 0.00140  [+0.96 sigma from sqrt(13/8)]
+    Mund et al., PRL 110, 172502
+
+  UCNA (2018)              : 1.27720 +/- 0.00200  [+1.22 sigma from sqrt(13/8)]
+    Brown et al., PRC 97, 035505
+
+  UCNA (2013)              : 1.27560 +/- 0.00300  [+0.28 sigma from sqrt(13/8)]
+    Mendenhall et al., PRC 87, 032501
+
+  CAMP 1 WEIGHTED AVERAGE: 1.27640 +/- 0.00050
+  sqrt(13/8) is +3.31 sigma from Camp 1 average
+  Camp 1 center: ~1.2764
+
+------------------------------------------------------------
+CAMP 2: Electron-neutrino correlation a-coefficient (measures a)
+------------------------------------------------------------
+  These measure the angular correlation between the emitted
+  electron and the neutrino (inferred from proton recoil).
+
+  aCORN (2020)             : 1.26860 +/- 0.00250  [-2.46 sigma from sqrt(13/8)]
+    Hassan et al., PRC 101, 055506
+
+  aSPECT (2020)            : 1.26770 +/- 0.00280  [-2.52 sigma from sqrt(13/8)]
+    Beck et al., PRC 101, 055506
+
+  CAMP 2 WEIGHTED AVERAGE: 1.26820 +/- 0.00186
+  sqrt(13/8) is -3.51 sigma from Camp 2 average
+  Camp 2 center: ~1.268
+
+------------------------------------------------------------
+INTER-CAMP TENSION
+------------------------------------------------------------
+  Camp 1 average: 1.27640 +/- 0.00050
+  Camp 2 average: 1.26820 +/- 0.00186
+  Separation:     0.00820
+  Tension:        4.2 sigma
+
+  THE TWO CAMPS DISAGREE BY >3 SIGMA.
+  This is an active experimental controversy, not resolved as of 2026.
+
+------------------------------------------------------------
+PDG AVERAGE (attempt to reconcile)
+------------------------------------------------------------
+  PDG 2024 recommended: 1.2754 +/- 0.0013
+  sqrt(13/8) is +0.50 sigma from PDG average
+
+  The PDG error bar is INFLATED relative to individual measurements
+  precisely because of the inter-camp tension. The PDG uses a
+  scale factor S > 1 when inputs are inconsistent.
+
+  The PDG average is NOT an independent measurement — it is a
+  weighted mean with inflated errors to paper over the disagreement.
+
+========================================================================
+WHERE sqrt(13/8) SITS
+========================================================================
+
+  SCALE (g_A values, not to scale):
+
+  1.266  1.268  1.270  1.272  1.274  1.276  1.278  1.280
+    |      |      |      |      |      |      |      |
+           [==a==]                             [===A===]
+                                |
+                          sqrt(13/8)
+                           = 1.27476
+
+                         [====PDG====]
+                          1.2754+/-13
+
+  Camp 1 (A-coeff) center:  1.27640
+  Camp 2 (a-coeff) center:  1.26820
+  Midpoint of camps:        1.27230
+  sqrt(13/8):               1.27475
+  PDG average:              1.27540
+
+  Distance from midpoint:   0.00246
+  Distance from Camp 1:     0.00164
+  Distance from Camp 2:     0.00655
+
+  Position in gap:  80.0% of way from Camp 2 to Camp 1
+  (0% = Camp 2, 100% = Camp 1, 50% = midpoint)
+
+========================================================================
+THE THREE-PROJECTION STRUCTURAL RESULT
+========================================================================
+
+  The 13-point Weinberg base space appears in THREE quantities:
+
+  +---------------------------------------------------------+
+  |  Quantity        |  Formula      |  Value     | Status   |
+  |-----------------|---------------|------------|----------|
+  |  sin^2(theta_W) |  3/13         |  0.2308    | DERIVED  |
+  |  Z coupling     |  6/13         |  0.4615    | DERIVED  |
+  |  g_A^2          |  13/8         |  1.6250    | OBSERVED |
+  +---------------------------------------------------------+
+
+  All three use the SAME 13 = base points of W26 Z2-bundle.
+  The denominators differ: 13, 13, 8.
+
+  sin^2(theta_W) = 3/13:
+    3 = N_c (colour number, Z3 structure)
+    13 = Weinberg base (h+1)
+    -> mixing angle = colour fraction of Weinberg base
+
+  Z coupling = 6/13:
+    6 = rank(E6) = 2*N_c
+    13 = Weinberg base
+    -> Z boson couples to rank/base fraction of Weinberg sector
+
+  g_A^2 = 13/8:
+    13 = Weinberg base = dim(chi_6) + dim(chi_7)
+    8 = dim(chi_8) = |F_2^3| = binary vector space
+    -> axial coupling^2 = Weinberg base / binary volume
+
+  THIS STRUCTURAL CLAIM DOES NOT DEPEND ON THE NUMERICAL VALUE.
+  The three-projection pattern exists in the group theory regardless
+  of whether sqrt(13/8) matches experiment to 0.07% or 0.7% or 7%.
+  The group theory is exact. The experimental test is separate.
+
+========================================================================
+UPCOMING EXPERIMENTS THAT WILL RESOLVE THE TENSION
+========================================================================
+
+  Nab (ORNL, SNS):
+    Measures BOTH a and b (Fierz interference) simultaneously
+    Target precision: delta(a)/a ~ 0.1% -> delta(g_A) ~ 0.0003
+    Status: commissioning as of 2024, first results expected ~2026-2027
+    This experiment is designed to resolve the A vs a tension.
+
+  PERC (TU Munich):
+    Proton and electron measurement in neutron decay
+    Target: delta(lambda) < 0.001
+    Status: under construction
+
+  UCNA+ (LANL):
+    Upgraded UCNA with improved systematics
+    Will provide independent A-coefficient measurement
+
+  What each outcome means for sqrt(13/8) = 1.27476:
+
+  IF experiments converge to ~1.276 (Camp 1 wins):
+    sqrt(13/8) is ~1.3 x 10^-3 LOW, ~2-3 sigma
+    WEAKENED but not killed (radiative corrections ~0.1% could close gap)
+
+  IF experiments converge to ~1.269 (Camp 2 wins):
+    sqrt(13/8) is ~6 x 10^-3 HIGH, >3 sigma
+    EXCLUDED at tree level (would need ~0.5% correction)
+
+  IF experiments converge to ~1.274-1.275 (middle ground):
+    sqrt(13/8) CONFIRMED to <1 sigma
+    Would be a striking prediction from pure group theory
+
+  IF the tension remains unresolved:
+    sqrt(13/8) remains in the undecided zone
+    The structural claim (three projections of 13) still stands
+
+========================================================================
+COMPARISON TO THE 1/24 MASS GAP PATTERN
+========================================================================
+
+  The 1/24 situation (Paper 9):
+    - Mathematical: Laplacian gap = 1/24 at L=12, exact
+    - No experimental ambiguity in the derivation
+    - The mass gap IS 1/24 by theorem
+
+  The g_A = sqrt(13/8) situation (Paper 17):
+    - Architectural: g_A^2 = (dim chi_6 + dim chi_7)/dim chi_8 = 13/8
+    - Experimental value contested between two camps
+    - No derivation chain (observation, not theorem)
+    - Falsifiable but not yet testable (experiments disagree)
+
+  THESE ARE FUNDAMENTALLY DIFFERENT.
+  1/24 is a theorem. sqrt(13/8) is a conjecture with structural support.
+  Paper 17 must not conflate the two epistemic statuses.
+
+========================================================================
+RECOMMENDED PAPER 17 TREATMENT
+========================================================================
+
+  SECTION: 'The axial coupling and the 13-point Weinberg base'
+
+  1. LEAD with the three-projection structural result:
+     The 13-point base of the W26 Z2-bundle appears in three
+     independent electroweak quantities: sin^2(theta_W), the Z
+     coupling fraction, and (conjecturally) g_A^2.
+     This is group theory, independent of numerical verification.
+
+  2. STATE the conjecture explicitly:
+     g_A^2 = (dim chi_6 + dim chi_7) / dim chi_8 = 13/8
+     giving g_A = sqrt(13/8) = 1.27476.
+
+  3. PRESENT the full experimental landscape:
+     - Beta-asymmetry camp: 1.276 +/- 0.001 (above prediction)
+     - Electron-neutrino camp: 1.269 +/- 0.003 (below prediction)
+     - PDG reconciliation: 1.2754 +/- 0.0013 (0.65 sigma)
+     - Inter-camp tension: >3 sigma, UNRESOLVED
+
+  4. STATE clearly:
+     'sqrt(13/8) sits between the two experimental camps.
+     It is not currently falsifiable — not because it lacks precision,
+     but because the experimental landscape itself is in >3 sigma
+     internal tension. Resolution awaits Nab (ORNL) and PERC results.'
+
+  5. NOTE the derivation gap:
+     'No mechanism has been established connecting the W-bundle
+     base space to the nucleon axial form factor. The identity
+     g_A^2 = 13/8 is an observation, not a derivation.'
+
+  6. NOTE the N_c scaling:
+     'If h = 4*N_c, then g_A = sqrt((4*N_c+1)/8) ~ sqrt(N_c)
+     at large N_c, differing from the standard large-N_c QCD
+     prediction g_A ~ N_c. This is a falsifiable distinction
+     between the framework and conventional large-N_c analysis.'
+
+  DO NOT: Claim this as a 'prediction' or 'derivation.'
+  DO NOT: Compare only to PDG average without disclosing the tension.
+  DO NOT: Claim falsifiability until experiments converge.
+  DO:     Present the structural beauty (three projections of 13)
+  DO:     State the specific numerical value for future comparison
+  DO:     Name the experiments that will decide (Nab, PERC, UCNA+)
+
+========================================================================
+FINAL STATUS TABLE
+========================================================================
+
+Comparison                          |      Value |    sigma | Assessment          
+-------------------------------------------------------------------------------------
+sqrt(13/8)                          |    1.27475 |      --- |           Prediction
+vs PERKEO III                       |    1.27641 |    -2.96 |   Below by 3.0 sigma
+vs PERKEO II                        |    1.27610 |    -0.96 |   Below by 1.0 sigma
+vs UCNA 2018                        |    1.27720 |    -1.22 |   Below by 1.2 sigma
+vs aCORN 2020                       |    1.26860 |    +2.46 |   Above by 2.5 sigma
+vs aSPECT 2020                      |    1.26770 |    +2.52 |   Above by 2.5 sigma
+vs PDG 2024 average                 |    1.27540 |    -0.50 |     Within 0.5 sigma
+vs Camp 1 avg                       |    1.27640 |    -3.31 |                Below
+vs Camp 2 avg                       |    1.26820 |    +3.51 |                Above
+vs FLAG lattice                     |    1.24600 |    +1.03 |           Consistent
