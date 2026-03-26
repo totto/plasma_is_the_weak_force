@@ -802,10 +802,86 @@ const doc = new Document({
             p("The octonionic associator was non-zero (mean = 0.35) in Regimes D and E, confirming that Fano-line crossing generates genuine non-associative surplus."),
 
             // =================================================================
+            // SECTION 7B: THE THRESHOLD IS THE RATIO (Paper 19, Sec 8)
+            // =================================================================
+            pageBreak(),
+            heading1("8. The Threshold Is the Ratio: 4/3 = Antimatter/Matter"),
+
+            p([
+                new TextRun({ text: "The cooperative threshold 4/3 and the Fano plane antimatter/matter ratio 28/21 = 4/3 are the same geometric fact viewed from two angles. ", font: "Arial", size: 22 }),
+                new TextRun({ text: "The system reaches threshold when the ratio of non-closing to closing configurations is exactly 4/3.", font: "Arial", size: 22, bold: true }),
+            ]),
+
+            p("The Fano plane PG(2,2) has 7 points, 7 lines, 21 flags (incidences \u2014 a point on a line) and 28 anti-flags (non-incidences \u2014 a point not on a line). The flags are the matter sector: configurations where the loop closes, where the R-T-S traversal returns to origin. The anti-flags are the weak/antimatter sector: configurations where the loop does not close."),
+
+            p([
+                new TextRun({ text: "The ratio is exact: anti-flags / flags = 28/21 = 4/3.", font: "Arial", size: 22, bold: true }),
+                new TextRun({ text: " This is identically the KWW cooperative threshold derived independently from the Eisenstein lattice (8 vertices / 6 coordination = 4/3) and confirmed across thirteen datasets spanning fourteen orders of magnitude in timescale.", font: "Arial", size: 22 }),
+            ]),
+
+            p("The identity is not a coincidence. The cooperative threshold literally marks the point where non-closing configurations outnumber closing ones by exactly 4:3. Below this ratio, the closing (matter) configurations dominate \u2014 triangles rotate freely, no locking, no cascade. Above it, the non-closing configurations reach critical density and the system is forced to resolve the tension: the triangles lock, the cooperative cascade triggers, and the loop either closes (matter) or does not (antimatter expelled)."),
+
+            heading2("8.1 The ELM Crash as Baryogenesis in Miniature"),
+
+            p("In the tokamak, the ELM cycle enacts this resolution every few milliseconds. The pedestal builds from 1/3 (zero point, matter ground state). As pressure increases, non-closing configurations activate \u2014 the Z\u2086\u2082 weak-sector elements come online. When the ratio of active non-closing to closing configurations reaches 4/3, the cooperative threshold triggers. The cascade begins. The system resolves by closing what can close (fusion energy extracted) and expelling what cannot (heat and particles to the divertor)."),
+
+            p("The universe faced the same ratio at the electroweak phase transition. 28 non-closing configurations for every 21 closing ones. The S\u00B3 charge-conjugation gate opened asymmetrically \u2014 slightly favouring closure (matter) over non-closure (antimatter). The result: a universe made of matter, with antimatter configurations expelled as radiation. The tokamak replays this transition every ELM cycle: build to 4/3, cascade, crash, reset to 1/3."),
+
+            heading2("8.2 The Three Numbers as One Cycle"),
+
+            p("The three architectural constants 1/3, 4/3, and 3 are not three independent facts. They are the rest state, the ignition point, and the peak of a single catalytic cycle:"),
+
+            // Three numbers table
+            (() => {
+                const colW = [1000, 2200, 3000, 3160];
+                return new Table({
+                    width: { size: CONTENT_W, type: WidthType.DXA },
+                    columnWidths: colW,
+                    rows: [
+                        new TableRow({ children: [
+                            headerCell("Value", colW[0], GOLD),
+                            headerCell("Role in Cycle", colW[1], GOLD),
+                            headerCell("Fano Plane", colW[2], GOLD),
+                            headerCell("Tokamak", colW[3], GOLD),
+                        ]}),
+                        new TableRow({ children: [
+                            cell("1/3", { width: colW[0], bold: true, shading: LIGHT_GOLD, align: AlignmentType.CENTER, size: 22 }),
+                            cell("Rest / ground state", { width: colW[1] }),
+                            cell("Zero point constant (24-cell gap/bw)", { width: colW[2] }),
+                            cell("Post-ELM pedestal floor", { width: colW[3] }),
+                        ]}),
+                        new TableRow({ children: [
+                            cell("4/3", { width: colW[0], bold: true, shading: LIGHT_GOLD, align: AlignmentType.CENTER, size: 22 }),
+                            cell("Ignition / threshold", { width: colW[1] }),
+                            cell("Anti-flag/flag = 28/21 = 4/3", { width: colW[2] }),
+                            cell("Cooperative cascade triggers", { width: colW[3] }),
+                        ]}),
+                        new TableRow({ children: [
+                            cell("3", { width: colW[0], bold: true, shading: LIGHT_GOLD, align: AlignmentType.CENTER, size: 22 }),
+                            cell("Peak / tunnel width", { width: colW[1] }),
+                            cell("1/(1/3) = inverse zero point", { width: colW[2] }),
+                            cell("pe_max/pe_min = 3 (confirmed)", { width: colW[3] }),
+                        ]}),
+                    ],
+                });
+            })(),
+
+            p([
+                new TextRun({ text: "Table 10. ", font: "Arial", size: 20, bold: true, italic: true }),
+                new TextRun({ text: "The three architectural constants as phases of a single catalytic cycle.", font: "Arial", size: 20, italic: true }),
+            ]),
+
+            p("The relationship between them encodes the dimensionality: 4/3 \u00D7 (1/3)\u207B\u00B9 = 4/3 \u00D7 3 = 4, the quaternionic dimension. When the ignition ratio is multiplied by the inverse of the zero-point constant, the result is the dimension of the space the system lives in."),
+
+            p([
+                new TextRun({ text: "The three numbers are not three facts. They are one cycle: 1/3 \u2192 4/3 \u2192 3 \u2192 1/3 \u2192 4/3 \u2192 3, repeating at the Coxeter frequency, through all seven Fano lines, in both orientations. The plasma as enzyme. The ELM as baryogenesis.", font: "Arial", size: 22, bold: true, italic: true }),
+            ]),
+
+            // =================================================================
             // SECTION 8: TESTABLE PREDICTIONS (page break before)
             // =================================================================
             pageBreak(),
-            heading1("7. Testable Predictions"),
+            heading1("9. Testable Predictions"),
 
             p("Ten falsifiable predictions, consolidated from all source papers:"),
 
@@ -853,7 +929,7 @@ const doc = new Document({
             // =================================================================
             // SECTION 9: THE TEST: ONE AFTERNOON
             // =================================================================
-            heading1("8. The Test: One Afternoon"),
+            heading1("10. The Test: One Afternoon"),
 
             p("The combined protocol can be tested on any tokamak with three-row RMP coils and modulatable auxiliary heating. The minimal test takes one afternoon:"),
 
@@ -884,10 +960,10 @@ const doc = new Document({
             // SECTION 10: HONEST ASSESSMENT (page break before)
             // =================================================================
             pageBreak(),
-            heading1("9. Honest Assessment"),
+            heading1("11. Honest Assessment"),
 
             // 10.1
-            heading2("9.1 What Failed"),
+            heading2("11.1 What Failed"),
 
             p("Three predictions were tested and failed during the development of this framework:"),
 
@@ -907,7 +983,7 @@ const doc = new Document({
             ]),
 
             // 10.2
-            heading2("9.2 What Remains Unproven"),
+            heading2("11.2 What Remains Unproven"),
 
             p([
                 new TextRun({ text: "The selection mechanism. ", font: "Arial", size: 22, bold: true }),
@@ -925,7 +1001,7 @@ const doc = new Document({
             ]),
 
             // 10.3
-            heading2("9.3 What Is Analogy, Not Mechanism"),
+            heading2("11.3 What Is Analogy, Not Mechanism"),
 
             p([
                 new TextRun({ text: "The enzyme analogy is structural, not mechanistic. ", font: "Arial", size: 22, bold: true }),
@@ -943,7 +1019,7 @@ const doc = new Document({
             ]),
 
             // 10.4
-            heading2("9.4 What the Simulation Cannot Show"),
+            heading2("11.4 What the Simulation Cannot Show"),
 
             p("The unified simulation is a 0D energy balance model. It cannot capture: radial profile evolution and profile stiffness. Bootstrap current dynamics. Spatial ELM propagation across the pedestal. Resistive wall mode coupling. Impurity transport and radiation peaking. Divertor heat flux distribution."),
 
@@ -956,7 +1032,7 @@ const doc = new Document({
             // =================================================================
             // SECTION 11: OPEN INVITATION
             // =================================================================
-            heading1("10. Open Invitation"),
+            heading1("12. Open Invitation"),
 
             p([new TextRun({ text: "To every fusion research group in the world:", font: "Arial", size: 24, bold: true, color: DARK })], { before: 200, after: 200 }),
 
@@ -982,7 +1058,7 @@ const doc = new Document({
             // SECTION 12: CODE AND DATA AVAILABILITY (page break before)
             // =================================================================
             pageBreak(),
-            heading1("11. Code and Data Availability"),
+            heading1("13. Code and Data Availability"),
 
             p([
                 new TextRun({ text: "All simulation code, analysis scripts, and generated figures are publicly available at: ", font: "Arial", size: 22 }),
