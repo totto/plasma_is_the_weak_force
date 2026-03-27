@@ -96,6 +96,30 @@ function tableCaption(text) {
     return p(text, { italic: true, size: 20, color: "555555", align: AlignmentType.LEFT, before: 40, after: 200 });
 }
 
+function figurePlaceholder(figNum, filename, caption) {
+    return [
+        new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 300, after: 80 },
+            border: {
+                top: { style: BorderStyle.SINGLE, size: 1, color: "999999", space: 8 },
+                bottom: { style: BorderStyle.SINGLE, size: 1, color: "999999", space: 8 },
+                left: { style: BorderStyle.SINGLE, size: 1, color: "999999", space: 8 },
+                right: { style: BorderStyle.SINGLE, size: 1, color: "999999", space: 8 },
+            },
+            children: [new TextRun({ text: `[ INSERT ${filename} HERE ]`, font: "Arial", size: 22, bold: true, color: "999999" })],
+        }),
+        new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 80, after: 240 },
+            children: [
+                new TextRun({ text: `Figure ${figNum}. `, font: "Arial", size: 20, bold: true, italic: true }),
+                new TextRun({ text: caption, font: "Arial", size: 20, italic: true }),
+            ],
+        }),
+    ];
+}
+
 function pageBreak() {
     return new Paragraph({ children: [new PageBreak()] });
 }
@@ -260,7 +284,7 @@ const doc = new Document({
 
             p("In three companion papers, we established that the tokamak plasma boundary is not merely confined by its magnetic container \u2014 it IS a specific algebraic object: the Z\u2086\u2082 stratum of PSL(2,7), the 62-element weak force boundary state that exists at the transformation threshold between matter and confinement. The pedestal pressure oscillates between two walls separated by exactly 62 group elements, and every measurable quantity of the edge-localised mode (ELM) cycle traces to the internal decomposition of this group."),
 
-            p("Those three papers presented the argument in stages: Paper 17 identified the Z\u2086\u2082 tunnel and derived the pedestal ratio of 3. Paper 18 showed that octonionic non-associativity \u2014 crossing between Fano-plane subalgebras \u2014 generates a confinement surplus inaccessible to any quaternionic (single-subalgebra) boundary condition. Paper 19 reframed the tokamak as an enzyme: a catalytic geometry that facilitates energy transfer without consuming itself."),
+            p("The argument proceeds in stages: Section 3 identifies the Z\u2086\u2082 tunnel and derives the pedestal ratio of 3. Section 4 shows that octonionic non-associativity \u2014 crossing between Fano-plane subalgebras \u2014 generates a confinement surplus inaccessible to any quaternionic (single-subalgebra) boundary condition. Section 5 reframes the tokamak as an enzyme: a catalytic geometry that facilitates energy transfer without consuming itself."),
 
             p("This paper consolidates all three into a single self-contained argument and extends it with the F-gate frequency-locking mechanism from Paper 5 of this series. The result is a combined ignition protocol with three independent actuators, zero free parameters, and ten falsifiable predictions \u2014 testable in one afternoon."),
 
@@ -318,6 +342,8 @@ const doc = new Document({
                 ],
             }),
             tableCaption("Table 1. PSL(2,7) stratum decomposition and physical identification."),
+
+            ...figurePlaceholder(1, "fig1_z62_tunnel.png", "The Z\u2086\u2082 tunnel. The plasma oscillates between the B\u2083\u2081 (matter/disruption) and T\u2087\u2085 (confinement/ELM crash) walls. The pedestal pressure ratio pe_max/pe_min = 93/31 = 3 is the ratio of group-element counts at the two boundaries."),
 
             p("The plasma does not occupy one stratum permanently. It is Z\u2086\u2082 \u2014 the boundary between B\u2083\u2081 (collapse to matter) and T\u2087\u2085 (over-confinement leading to crash). The two failure modes of tokamak operation map exactly to crossing the two walls of the Z\u2086\u2082 tunnel:"),
 
@@ -425,6 +451,8 @@ const doc = new Document({
             ]),
 
             p("But there is a ceiling. Within a single quaternionic subalgebra, the associator [a,b,c] = (a\u00D7b)\u00D7c \u2212 a\u00D7(b\u00D7c) is identically zero. There is no non-associative surplus to extract. The geometry is constrained to what associative algebra can provide."),
+
+            ...figurePlaceholder(2, "fig2_fano_plane.png", "The Fano plane PG(2,2). Left: 7 points and 7 lines with 21 flags (incidences) and 28 anti-flags (non-incidences). Right: forward orientation (blue, W\u207A matter channel) and inverse orientation (gold, W\u207B antimatter channel). Each line defines a quaternionic subalgebra; crossing between lines generates the octonionic surplus."),
 
             // 4.2
             heading2("3.2 Subalgebra Crossing: The Octonionic Surplus"),
@@ -549,6 +577,8 @@ const doc = new Document({
 
             p("The geometry is never consumed. The catalyst is indestructible. Seven different extraction rates (\u03B5 = 0.01 to 0.50) were tested: the reservoir never depletes at any rate.", { before: 200 }),
 
+            ...figurePlaceholder(6, "fig6_enzyme_closure.png", "Enzyme catalytic closure. Left: octonionic reservoir energy remains flat at 0.7657 over 1000 Fano cycles (machine precision). Right: cumulative gain vs extraction rate on log scale \u2014 the catalyst is indestructible at all tested rates."),
+
             // 5.3
             heading2("4.3 The Fano Line Energy Structure"),
 
@@ -603,7 +633,7 @@ const doc = new Document({
                         cell("Source paper", { width: 1560, bold: true, shading: GRAY }),
                         cell("Paper 5, Sec. 5", { width: 2600 }),
                         cell("Paper 5, Sec. 5.3", { width: 2600 }),
-                        cell("Papers 18\u201319", { width: 2600 }),
+                        cell("Secs. 4\u20135", { width: 2600 }),
                     ]}),
                 ],
             }),
@@ -623,6 +653,8 @@ const doc = new Document({
             p([new TextRun({ text: "D_ignition / D_threshold = 4/3 (exact \u2014 all r-dependence cancels)", font: "Arial", size: 24, bold: true, color: DARK })], { align: AlignmentType.CENTER, before: 160, after: 160 }),
 
             p("The plasma must oscillate within [1.037, 1.382] in normalised drive units. The ratio 4/3 is the same number that appears as the KWW cooperative threshold exponent \u2014 both derive from the 24-cell spectral gap fraction f = 1/3."),
+
+            ...figurePlaceholder(3, "fig3_breathing_window.png", "The breathing window. Left: F-gate drive oscillating within the ignition window [D_th, D_ign] with the ratio D_ign/D_th = 4/3 marked. Right: the ouroboros orbit \u2014 a closed loop in (\u03C6, D_eff) phase space confirming stable limit-cycle operation under the combined protocol."),
 
             // 6.3
             heading2("5.3 The 12-Step Fano-Cycling Table"),
@@ -653,6 +685,8 @@ const doc = new Document({
                 return new Table({ columnWidths: colW, rows });
             })(),
             tableCaption("Table 5. The 12-step Fano-cycling RMP protocol. Blue = forward (matter channel), gold = inverse (antimatter channel)."),
+
+            ...figurePlaceholder(7, "fig7_rmp_coil_phases.png", "RMP coil phase angles for the 12-step Fano-cycling protocol. Three rows shown (Row 1, Row 2 = Row 1 + 120\u00B0, Row 3 = Row 1 + 240\u00B0). Blue bars = forward orientation (steps 0\u20135), gold bars = inverse orientation (steps 6\u201311). The orientation switch at step 5.5 generates the associator pulse."),
 
             // 6.4
             heading2("5.4 Machine-Specific Parameters"),
@@ -801,6 +835,8 @@ const doc = new Document({
 
             p("The octonionic associator was non-zero (mean = 0.35) in Regimes D and E, confirming that Fano-line crossing generates genuine non-associative surplus."),
 
+            ...figurePlaceholder(4, "fig4_regime_comparison.png", "Five-regime comparison from unified 0D simulation. Three panels: Q factor (left), mean pedestal pressure W_ped (centre), and window occupancy (right). The ordering E \u2265 D \u2265 C is confirmed across all metrics. Static RMP (B) produces the lowest pedestal of all regimes."),
+
             // =================================================================
             // SECTION 7B: THE THRESHOLD IS THE RATIO (Paper 19, Sec 8)
             // =================================================================
@@ -818,6 +854,8 @@ const doc = new Document({
                 new TextRun({ text: "The ratio is exact: anti-flags / flags = 28/21 = 4/3.", font: "Arial", size: 22, bold: true }),
                 new TextRun({ text: " This is identically the KWW cooperative threshold derived independently from the Eisenstein lattice (8 vertices / 6 coordination = 4/3) and confirmed across thirteen datasets spanning fourteen orders of magnitude in timescale.", font: "Arial", size: 22 }),
             ]),
+
+            ...figurePlaceholder(8, "fig8_flags_antiflags.png", "Matter and antimatter as Fano incidence geometry. 21 green squares (flags/matter \u2014 closing configurations) vs 28 red circles (anti-flags/antimatter \u2014 non-closing configurations). The ratio 28/21 = 4/3 is identically the cooperative threshold."),
 
             p("The identity is not a coincidence. The cooperative threshold literally marks the point where non-closing configurations outnumber closing ones by exactly 4:3. Below this ratio, the closing (matter) configurations dominate \u2014 triangles rotate freely, no locking, no cascade. Above it, the non-closing configurations reach critical density and the system is forced to resolve the tension: the triangles lock, the cooperative cascade triggers, and the loop either closes (matter) or does not (antimatter expelled)."),
 
@@ -871,6 +909,8 @@ const doc = new Document({
                 new TextRun({ text: "The three architectural constants as phases of a single catalytic cycle.", font: "Arial", size: 20, italic: true }),
             ]),
 
+            ...figurePlaceholder(5, "fig5_three_number_cycle.png", "The three architectural constants as one catalytic cycle. 1/3 (green, rest/ground state) \u2192 4/3 (gold, ignition/threshold) \u2192 3 (blue, peak/tunnel width), repeating at the Coxeter frequency. Centre: dim(\u210D) = 4, encoding that 4/3 \u00D7 3 = 4."),
+
             p("The relationship between them encodes the dimensionality: 4/3 \u00D7 (1/3)\u207B\u00B9 = 4/3 \u00D7 3 = 4, the quaternionic dimension. When the ignition ratio is multiplied by the inverse of the zero-point constant, the result is the dimension of the space the system lives in."),
 
             p([
@@ -889,14 +929,14 @@ const doc = new Document({
             (() => {
                 const colW = [520, 2600, 1300, 2600, 2340];
                 const predictions = [
-                    ["1", "pe_ped(max)/pe_ped(min) = 3.0 \u00B1 0.3", "Paper 17", "Mean ratio consistently 2.0 or 4.0 over 100+ ELMs", "1 afternoon (Thomson scattering)"],
-                    ["2", "12-fold Coxeter sub-structure in averaged pedestal", "Paper 17", "Flat averaged pedestal with no 12-fold feature", "1 afternoon (500 Hz diagnostics)"],
-                    ["3", "42%/58% transport/stability phase split in inter-ELM period", "Papers 17, 19", "Transition at significantly different fraction", "1 afternoon (edge diagnostics)"],
-                    ["4", "Spectral peak at f = 48/\u03C4_E in Mirnov coil data", "Paper 17", "No feature above 3\u03C3 noise floor", "Database search"],
-                    ["5", "ELM floor: W_ELM(min)/W_stored \u2265 1/72", "Papers 17, 19", "Observed ELM below 1/72 threshold", "Database search"],
+                    ["1", "pe_ped(max)/pe_ped(min) = 3.0 \u00B1 0.3", "Sec. 3", "Mean ratio consistently 2.0 or 4.0 over 100+ ELMs", "1 afternoon (Thomson scattering)"],
+                    ["2", "12-fold Coxeter sub-structure in averaged pedestal", "Sec. 3", "Flat averaged pedestal with no 12-fold feature", "1 afternoon (500 Hz diagnostics)"],
+                    ["3", "42%/58% transport/stability phase split in inter-ELM period", "Secs. 3, 5", "Transition at significantly different fraction", "1 afternoon (edge diagnostics)"],
+                    ["4", "Spectral peak at f = 48/\u03C4_E in Mirnov coil data", "Sec. 3", "No feature above 3\u03C3 noise floor", "Database search"],
+                    ["5", "ELM floor: W_ELM(min)/W_stored \u2265 1/72", "Secs. 3, 5", "Observed ELM below 1/72 threshold", "Database search"],
                     ["6", "\u03C4_E/T_ELM = 4.0 \u00B1 0.5 universally", "Paper 5", "Ratio consistently outside [3.5, 4.5] on new machine", "1 afternoon"],
-                    ["7", "Associator pulse at 2/T_ELM under alternating RMP", "Paper 18", "No spectral feature; same spectrum as constant-phase", "Days\u2013weeks"],
-                    ["8", "Inverse Fano half-cycle produces 10\u201315% higher edge pressure", "Paper 18", "Forward and inverse half-cycles identical", "Days\u2013weeks"],
+                    ["7", "Associator pulse at 2/T_ELM under alternating RMP", "Sec. 4", "No spectral feature; same spectrum as constant-phase", "Days\u2013weeks"],
+                    ["8", "Inverse Fano half-cycle produces 10\u201315% higher edge pressure", "Sec. 4", "Forward and inverse half-cycles identical", "Days\u2013weeks"],
                     ["9", "p_ped ordering: Combined > Fano > F-gate > Baseline > Static RMP", "Protocol v2", "Any pair in wrong order across 3+ discharges", "1 afternoon"],
                     ["10", "Ouroboros orbit closes for combined protocol", "Paper 5", "Open/spiraling orbit after 10+ ELM cycles", "1 afternoon"],
                 ];
