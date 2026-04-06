@@ -1,0 +1,636 @@
+kcp_version: '0.14'
+project: plasma-is-the-weak-force
+description: >
+  Papers 17, 18, and 19 of the Merkabit series. Paper 17 establishes that the tokamak plasma edge is the weak force stratum
+  Z62 of PSL(2,7) algebraic geometry, deriving a combined three-actuator ignition protocol with zero free parameters testable
+  on any tokamak with three-row RMP coils. Paper 18 covers the octonionic surplus. Paper 19 frames the tokamak as enzyme.
+  Experimental validation against Cavedon ELM data and PEGASUS tokamak data is included.
+version: '1.0'
+created: '2026-04-06'
+maintainer: Selina Stenberg
+units:
+- id: readme
+  path: README.md
+  intent: Top-level orientation for the plasma-is-the-weak-force repo. Read first.
+  scope: global
+  audience:
+  - human
+  validated: '2026-04-06'
+  hints:
+    load_strategy: eager
+    token_estimate: 500
+    priority: critical
+- id: paper17_v5
+  path: paper/Paper_17_The_Plasma_Is_Z62_v5.docx
+  intent: >
+    Latest manuscript for Paper 17. Establishes the tokamak plasma edge as the weak force stratum Z62 of PSL(2,7) and derives
+    the F-gate ignition protocol.
+  scope: project
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Paper 17
+  - Z62
+  - plasma edge
+  - weak force stratum
+  - PSL(2,7)
+  - ignition protocol
+  hints:
+    load_strategy: lazy
+    token_estimate: 1500
+    priority: critical
+- id: paper17_v4
+  path: paper/Paper_17_The_Plasma_Is_Z62_v4.docx
+  intent: Previous version of Paper 17 manuscript. Use v5 preferentially.
+  scope: project
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Paper 17 v4
+  hints:
+    load_strategy: lazy
+    token_estimate: 1500
+    priority: critical
+- id: paper18
+  path: paper/Paper_18_The_Octonionic_Surplus_v3.docx
+  intent: Paper 18 manuscript. Covers octonionic surplus physics.
+  scope: project
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Paper 18
+  - octonionic surplus
+  - octonions
+  hints:
+    load_strategy: lazy
+    token_estimate: 1500
+    priority: supplementary
+- id: paper19
+  path: paper/Paper_19_The_Tokamak_As_Enzyme_v3.docx
+  intent: Paper 19 manuscript. Frames the tokamak as an enzyme using the Z62 structure.
+  scope: project
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Paper 19
+  - tokamak enzyme
+  - enzyme
+  hints:
+    load_strategy: lazy
+    token_estimate: 1500
+    priority: supplementary
+- id: fano_protocol
+  path: paper/Fano_Cycling_RMP_Protocol_Open.docx
+  intent: Open protocol document for Fano cycling with RMP coils.
+  scope: project
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Fano cycling
+  - RMP protocol
+  - open protocol
+  hints:
+    load_strategy: lazy
+    token_estimate: 1000
+    priority: supplementary
+- id: fgate_control_protocol
+  path: scripts/paper17_fgate_control_protocol.py
+  intent: >
+    Core actionable ignition protocol script. Implements the combined three-actuator F-gate control protocol derived from
+    PSL(2,7)/Z62 structure. Zero free parameters. This is the primary experimental interface for the theory.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - F-gate
+  - ignition protocol
+  - RMP coils
+  - three actuators
+  - zero parameters
+  - ignition
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: weak_fusion_simulation
+  path: scripts/paper17_weak_fusion_simulation.py
+  intent: Simulates the weak force to fusion energy pathway using Z62 structure.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - weak force
+  - fusion
+  - plasma
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: z62_tunnel
+  path: scripts/paper17_z62_tunnel.py
+  intent: Models the Z62 tunnel effect underpinning the ignition protocol.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Z62
+  - tunnel
+  - weak force
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: cavedon_z62_test
+  path: scripts/paper17_cavedon_z62_test.py
+  intent: >
+    Experimental validation script. Tests the Z62 prediction against Cavedon ELM dataset from ASDEX Upgrade. Key evidence
+    for Paper 17.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Cavedon
+  - ELM
+  - experimental
+  - ASDEX
+  - validation
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: fusion_ignition_simulation
+  path: scripts/fusion_ignition_simulation.py
+  intent: >
+    Primary shared simulation for fusion ignition. Used across Paper 17 and related work.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - fusion ignition
+  - main simulation
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: critical
+- id: unified_fano_fgate
+  path: scripts/unified_fano_fgate_simulation.py
+  intent: Unified simulation combining Fano resonance cycling and F-gate protocol.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Fano cycling
+  - F-gate
+  - unified
+  hints:
+    load_strategy: lazy
+    token_estimate: 800
+    priority: supplementary
+- id: alpha_ratio_test
+  path: scripts/paper17_alpha_ratio_test.py
+  intent: Verifies the alpha ratio prediction from the Z62/PSL(2,7) framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - alpha ratio
+  - alpha
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: delivery_channel
+  path: scripts/paper17_delivery_channel.py
+  intent: Simulates the energy delivery channel in the Z62 ignition framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - delivery channel
+  - energy channel
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: fgate_stress_test
+  path: scripts/paper17_fgate_stress_test.py
+  intent: Stress test for the F-gate control protocol under perturbation.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - F-gate stress
+  - stress test
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: fusion_intervention_test
+  path: scripts/paper17_fusion_intervention_test.py
+  intent: Simulates fusion intervention scenarios using the Z62 protocol.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - fusion intervention
+  - intervention
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: gA_landscape
+  path: scripts/paper17_gA_experimental_landscape.py
+  intent: Maps the experimental landscape of the gA coupling constant.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - gA
+  - experimental landscape
+  - coupling constant
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: gA_verification
+  path: scripts/paper17_gA_verification.py
+  intent: Verifies the gA coupling constant prediction from the Z62 framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - gA verification
+  - gA
+  - coupling constant
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: pegasus_z62_test
+  path: scripts/paper17_pegasus_z62_test.py
+  intent: Tests the Z62 prediction against PEGASUS tokamak data.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - PEGASUS
+  - tokamak
+  - Z62
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: module6_breathing_window
+  path: scripts/fusion_modules/module6_breathing_window.py
+  intent: Models the breathing window — the oscillatory F-gate timing window for ignition.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - breathing window
+  - F-gate oscillation
+  - window timing
+  hints:
+    load_strategy: lazy
+    token_estimate: 700
+    priority: critical
+- id: module7_lawson_gap
+  path: scripts/fusion_modules/module7_lawson_gap.py
+  intent: Analyzes the gap to the Lawson ignition criterion within the Z62 framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Lawson
+  - ignition condition
+  - Lawson gap
+  hints:
+    load_strategy: lazy
+    token_estimate: 700
+    priority: critical
+- id: module9_universal_confinement
+  path: scripts/fusion_modules/module9_universal_confinement.py
+  intent: Derives the universal confinement ratio from PSL(2,7) algebraic structure.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - universal confinement
+  - confinement ratio
+  - PSL(2,7) confinement
+  hints:
+    load_strategy: lazy
+    token_estimate: 700
+    priority: critical
+- id: counter_rotating_plasma
+  path: scripts/fusion_modules/counter_rotating_plasma_original.py
+  intent: Original counter-rotating plasma dynamics model.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - counter-rotating plasma
+  - plasma rotation
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: kww_elm_final
+  path: scripts/elm_cavedon/kww_elm_final.py
+  intent: Final KWW (Kohlrausch-Williams-Watts) ELM analysis on Cavedon data.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - ELM
+  - ASDEX
+  - KWW
+  - tokamak
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: kww_tail_analysis
+  path: scripts/elm_cavedon/kww_tail_analysis.py
+  intent: Tail distribution analysis of ELM events using KWW model.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - ELM tail
+  - KWW tail
+  - tail analysis
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper18_q_factor
+  path: scripts/paper18/Q_factor_test.py
+  intent: Tests the Q factor prediction in the octonionic surplus framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Q factor
+  - Paper 18
+  - octonionic
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper18_counter_rotating
+  path: scripts/paper18/counter_rotating_plasma.py
+  intent: Paper 18 version of counter-rotating plasma dynamics.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Paper 18
+  - counter-rotating plasma
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper18_energy_accounting
+  path: scripts/paper18/energy_accounting_closure.py
+  intent: Verifies energy accounting closure in the octonionic surplus model.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - energy accounting
+  - octonionic
+  - Paper 18
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper18_fano_cycling
+  path: scripts/paper18/fano_cycling_protocol.py
+  intent: Fano resonance cycling protocol implementation for Paper 18.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - Fano cycling
+  - Paper 18
+  - Fano
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper18_reservoir_stability
+  path: scripts/paper18/reservoir_stability_test.py
+  intent: Stability test for the energy reservoir in the octonionic surplus model.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - reservoir stability
+  - Paper 18
+  - octonionic
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper19_elm_split
+  path: scripts/paper19/elm_42_58_split_test.py
+  intent: Tests the 42/58 ELM energy split prediction in the tokamak-as-enzyme model.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - 42/58 split
+  - ELM split
+  - Paper 19
+  - tokamak enzyme
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper19_elm_floor_theorem
+  path: scripts/paper19/elm_floor_theorem_test.py
+  intent: Tests the ELM floor theorem derived in the tokamak-as-enzyme framework.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - ELM floor
+  - floor theorem
+  - Paper 19
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: paper19_q95
+  path: scripts/paper19/q95_dependence_analysis.py
+  intent: Analyzes q95 safety factor dependence in the enzyme model.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - q95
+  - safety factor
+  - Paper 19
+  hints:
+    load_strategy: lazy
+    token_estimate: 600
+    priority: supplementary
+- id: foundation_cswap
+  path: scripts/foundations/cswap_coupling_simulation.py
+  intent: >
+    Shared foundation: CSWAP coupling simulation. Duplicates content in The_Merkabit repo.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - CSWAP
+  - coupling simulation
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: reference
+- id: foundation_octonion
+  path: scripts/foundations/octonionic_nonassociativity.py
+  intent: >
+    Shared foundation: octonionic nonassociativity. Duplicates content in The_Merkabit repo.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - octonionic nonassociativity
+  - octonions
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: reference
+- id: foundation_standing_wave
+  path: scripts/foundations/standing_wave_breaking.py
+  intent: >
+    Shared foundation: standing wave breaking. Duplicates content in The_Merkabit repo.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - standing wave
+  - wave breaking
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: reference
+- id: foundation_zero_point
+  path: scripts/foundations/zero_point_energy_harvest.py
+  intent: >
+    Shared foundation: zero point energy harvesting. Duplicates content in The_Merkabit repo.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - zero point energy
+  - ZPE
+  hints:
+    load_strategy: lazy
+    token_estimate: 500
+    priority: reference
+- id: outputs_dir
+  path: outputs/
+  intent: >
+    Eleven .txt result files, one per Paper 17 script. Contains numerical output from each script run. Low priority — read
+    scripts for logic, outputs for numerical results.
+  scope: module
+  audience:
+  - human
+  validated: '2026-04-06'
+  triggers:
+  - output
+  - results
+  - numerical
+  hints:
+    load_strategy: lazy
+    token_estimate: 400
+    priority: reference
+relationships:
+- from: fgate_control_protocol
+  to: paper17_v5
+  type: implements
+  note: Core protocol derived in Paper 17 manuscript
+- from: fgate_control_protocol
+  to: module6_breathing_window
+  type: depends_on
+  note: F-gate protocol uses breathing window timing
+- from: fgate_control_protocol
+  to: module7_lawson_gap
+  type: depends_on
+  note: Protocol targets Lawson criterion gap closure
+- from: fgate_control_protocol
+  to: module9_universal_confinement
+  type: depends_on
+  note: Confinement ratio from PSL(2,7) constrains protocol
+- from: cavedon_z62_test
+  to: kww_elm_final
+  type: depends_on
+  note: Z62 test uses Cavedon ELM data processed by KWW analysis
+- from: z62_tunnel
+  to: fgate_control_protocol
+  type: supports
+  note: Z62 tunnel effect underpins the F-gate physics
+- from: weak_fusion_simulation
+  to: fgate_control_protocol
+  type: supports
+  note: Weak-to-fusion pathway validated by protocol
+- from: fusion_ignition_simulation
+  to: fgate_control_protocol
+  type: implements
+  note: Shared ignition simulation used with F-gate protocol
+- from: paper18_fano_cycling
+  to: unified_fano_fgate
+  type: related
+  note: Fano cycling from Paper 18 combined with F-gate in unified sim
+- from: paper19_elm_split
+  to: cavedon_z62_test
+  type: related
+  note: Both use ELM data; enzyme model refines Z62 split prediction
+- from: paper18
+  to: paper17_v5
+  type: extends
+  note: Paper 18 extends Paper 17 with octonionic surplus
+- from: paper19
+  to: paper17_v5
+  type: extends
+  note: Paper 19 reframes Paper 17 using enzyme analogy
